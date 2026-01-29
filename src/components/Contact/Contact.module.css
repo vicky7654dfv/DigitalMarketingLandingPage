@@ -1,0 +1,245 @@
+/* Base Layout */
+.contactSection {
+  background-color: #121212;
+  padding: 5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 1.5rem;
+  display: flex;
+  background: #1a1a1a;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Left Side: Video */
+.videoWrapper {
+  flex: 1;
+  position: relative;
+  min-height: 600px;
+  background-color: #000;
+  overflow: hidden;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.8; /* Slightly dim the raw video */
+}
+
+/* Enhanced Overlay */
+.videoOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Dark gradient to fade out bottom */
+  background: linear-gradient(to top, #1a1a1a 10%, rgba(18, 18, 18, 0.4) 100%);
+  /* BLUR EFFECT: This hides low quality pixels */
+  backdrop-filter: blur(4px); 
+  display: flex;
+  align-items: flex-end;
+  padding: 3rem;
+  z-index: 2;
+}
+
+/* Texture Pattern to mask artifacts */
+.patternGrid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.videoTitle {
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  max-width: 350px;
+  position: relative;
+  z-index: 3;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Right Side: Form */
+.formWrapper {
+  flex: 1;
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #1a1a1a;
+}
+
+.formHeader {
+  margin-bottom: 2.5rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.highlight {
+  color: #ccff00;
+}
+
+.subtitle {
+  color: #a0a0a0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Form Styling */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.required {
+  color: #ccff00;
+  margin-left: 4px;
+}
+
+.input, .textarea, .select {
+  background-color: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 1rem;
+  color: #ffffff;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Focus States */
+.input:focus, .textarea:focus, .select:focus {
+  outline: none;
+  border-color: #ccff00;
+  box-shadow: 0 0 10px rgba(204, 255, 0, 0.1);
+  background-color: #151515;
+}
+
+.input::placeholder, .textarea::placeholder {
+  color: #555;
+}
+
+/* Submit Button */
+.submitButton {
+  background: #ccff00;
+  color: #121212;
+  border: none;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.submitButton:hover {
+  background: #d4ff33;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(204, 255, 0, 0.2);
+}
+
+/* =========================================
+   Media Queries
+   ========================================= */
+
+/* 1024px */
+@media (max-width: 1024px) {
+  .formWrapper { padding: 3rem; }
+  .videoTitle { font-size: 2rem; }
+}
+
+/* 768px (Tablet / Mobile Breakpoint) */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    margin: 0 1rem;
+    border-radius: 12px;
+  }
+
+  .videoWrapper {
+    min-height: 300px;
+    flex: none;
+    height: 300px;
+  }
+  
+  .videoOverlay {
+    padding: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+  }
+
+  .videoTitle {
+    text-align: center;
+    font-size: 1.8rem;
+  }
+
+  .formWrapper {
+    padding: 2rem 1.5rem;
+    flex: none;
+  }
+
+  .title { font-size: 2rem; }
+}
+
+/* 425.6px (Mobile L) */
+@media (max-width: 425.6px) {
+  .contactSection { padding: 3rem 0; }
+  .videoWrapper { height: 250px; min-height: 250px; }
+  .videoTitle { font-size: 1.5rem; }
+  .formWrapper { padding: 1.5rem; }
+  .title { font-size: 1.8rem; }
+}
+
+/* 375.2px (Mobile M) */
+@media (max-width: 375.2px) {
+  .videoWrapper { height: 200px; min-height: 200px; }
+  .input, .textarea { padding: 0.8rem; }
+}

@@ -1,0 +1,228 @@
+/* Base Styles */
+.teamSection {
+  background-color: #121212;
+  padding: 4rem 0; /* Minimized outer padding */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden; /* Prevents horizontal scroll on animations */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.8rem;
+}
+
+.highlight {
+  color: #ccff00;
+  position: relative;
+  display: inline-block;
+}
+
+.highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #ccff00;
+  opacity: 0.2;
+}
+
+.subtitle {
+  color: #a0a0a0;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Grid Layout */
+.grid {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+/* Leader Card */
+.card {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden; /* CRITICAL: Prevents image from spilling out */
+  width: 100%;
+  max-width: 480px; /* Limits width on large screens */
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(204, 255, 0, 0.4);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Image Area - The Fix */
+.imageWrapper {
+  width: 100%;
+  height: 380px; /* Fixed height for consistency */
+  position: relative;
+  overflow: hidden; /* Contains the zoom effect */
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures image fills space without distortion */
+  object-position: top center; /* Focuses on faces */
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: grayscale(10%);
+}
+
+.card:hover .image {
+  transform: scale(1.08);
+  filter: grayscale(0%);
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, #1a1a1a 5%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Content Area */
+.content {
+  padding: 2rem; /* Clean internal padding */
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Ensures buttons align at bottom if bio lengths differ */
+}
+
+.name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.3rem;
+}
+
+.role {
+  color: #ccff00;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.divider {
+  width: 40px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 1.2rem 0;
+}
+
+.bio {
+  color: #d0d0d0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  flex-grow: 1;
+}
+
+/* Buttons & Action Area */
+.actionArea {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto; /* Pushes to bottom */
+}
+
+.profileButton {
+  background: transparent;
+  border: 1px solid #ccff00;
+  color: #ccff00;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.profileButton:hover {
+  background: #ccff00;
+  color: #121212;
+}
+
+.social {
+  color: #888;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* =========================================
+   Media Queries
+   ========================================= */
+
+/* 1024px */
+@media (max-width: 1024px) {
+  .teamSection { padding: 2rem 0; }
+  .grid { gap: 1.5rem; }
+  .imageWrapper { height: 320px; } /* Adjust height for laptop */
+}
+
+/* 768px (Tablets / Large Mobile) */
+@media (max-width: 768px) {
+  .header { margin-bottom: 2.5rem; }
+  .title { font-size: 2.4rem; }
+  
+  .grid { 
+    flex-direction: column; 
+    align-items: center;
+  }
+  
+  .card { max-width: 450px; }
+  .imageWrapper { height: 350px; }
+}
+
+/* 425.6px (Mobile L) */
+@media (max-width: 425.6px) {
+  .title { font-size: 2rem; }
+  .card { width: 100%; max-width: 100%; }
+  
+  /* Make image smaller on mobile so it doesn't take up whole screen */
+  .imageWrapper { height: 280px; } 
+  .content { padding: 1.5rem; }
+  
+  .actionArea {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  
+  .profileButton { width: 100%; text-align: center; }
+}
+
+/* 375.2px (Mobile M) */
+@media (max-width: 375.2px) {
+  .container { padding: 0 1rem; }
+  .imageWrapper { height: 250px; }
+  .name { font-size: 1.4rem; }
+}

@@ -1,0 +1,286 @@
+/* =========================================
+   Base Styles (Desktop)
+   ========================================= */
+
+.heroSection {
+  position: relative;
+  min-height: 85vh;
+  width: 100%;
+  overflow: hidden;
+  background-color: #121212; /* Fallback Color */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* padding-top is handled by content centering, but added here to be safe */
+  padding-top: 0; 
+}
+
+/* Video Background Styles */
+.videoContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.backgroundVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.videoOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at center,
+    rgba(18, 18, 18, 0.75) 0%,
+    rgba(18, 18, 18, 0.95) 100%
+  );
+  z-index: 2;
+}
+
+/* Hero Content */
+.heroContent {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 4rem 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.contentWrapper {
+  max-width: 1100px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(8px);
+}
+
+.badgeDot {
+  width: 8px;
+  height: 8px;
+  background-color: #ccff00;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ccff00;
+}
+
+.badgeText {
+  color: #e0e0e0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Hero Title */
+.heroTitle {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+  letter-spacing: -1.5px;
+}
+
+.titleHighlight {
+  color: #ccff00; /* Neon Lime */
+  text-shadow: 0 0 25px rgba(204, 255, 0, 0.3);
+}
+
+/* Description */
+.heroDescription {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #d0d0d0;
+  max-width: 650px;
+  margin: 0 auto 3rem;
+  font-weight: 400;
+}
+
+/* Buttons */
+.ctaButtons {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  margin-bottom: 4.5rem;
+}
+
+.primaryButton, .secondaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 0.9rem 2rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 180px;
+}
+
+.primaryButton {
+  background: #ccff00;
+  color: #121212;
+  border: 1px solid #ccff00;
+  box-shadow: 0 5px 20px rgba(204, 255, 0, 0.15);
+}
+
+.primaryButton:hover {
+  background: #d4ff33;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(204, 255, 0, 0.3);
+}
+
+.secondaryButton {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+}
+
+.secondaryButton:hover {
+  border-color: #ccff00;
+  color: #ccff00;
+  background: rgba(204, 255, 0, 0.05);
+}
+
+/* Stats Container */
+.statsContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3.5rem;
+  width: 100%;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.statNumber {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.statLabel {
+  color: #bbbbbb;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.statDivider {
+  width: 1px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* =========================================
+   Media Query: 1024px (Laptops)
+   ========================================= */
+@media (max-width: 1024px) {
+  .heroSection { min-height: 700px; }
+  .heroTitle { font-size: 3.5rem; }
+  .statsContainer { gap: 2.5rem; }
+  .statNumber { font-size: 2.4rem; }
+}
+
+/* =========================================
+   Media Query: 768px (Tablets)
+   ========================================= */
+@media (max-width: 768px) {
+  .heroSection {
+    min-height: auto;
+    padding: 1rem 0;
+  }
+  
+  .heroTitle { font-size: 2.8rem; margin-bottom: 1.2rem; }
+  .heroDescription { font-size: 1rem; max-width: 90%; }
+  
+  .statsContainer {
+    flex-direction: column;
+    gap: 1.5rem;
+    border-top: none;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 1rem;
+  }
+
+  .statDivider {
+    width: 50%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  .statNumber { font-size: 2.5rem; }
+}
+
+/* =========================================
+   Media Query: 425.6px (Mobile L)
+   ========================================= */
+@media (max-width: 425.6px) {
+  .heroSection { padding: 0.5rem 0; }
+  
+  .heroTitle { font-size: 2.2rem; }
+  
+  .ctaButtons {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  
+  .primaryButton, .secondaryButton {
+    width: 100%;
+  }
+
+  .statsContainer { width: 100%; padding: 1.5rem; }
+}
+
+/* =========================================
+   Media Query: 375.2px (Mobile M)
+   ========================================= */
+@media (max-width: 375.2px) {
+  .heroTitle { font-size: 2rem; }
+  
+  .badge {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  
+  .statNumber { font-size: 2.2rem; }
+  .statLabel { font-size: 0.75rem; }
+}

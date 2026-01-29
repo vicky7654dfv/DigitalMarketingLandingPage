@@ -1,0 +1,212 @@
+/* Base Styles */
+.header {
+  background-color: #121212;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 0.6rem;
+}
+
+.logoWrapper {
+  height: 45px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logoImage {
+  height: 100%;
+  width: auto;
+}
+
+.companyName {
+  display: flex;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.logoText {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.logoTextAccent {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ccff00;
+}
+
+/* Desktop Nav */
+.navList {
+  display: flex;
+  list-style: none;
+  gap: 0.8rem;
+  align-items: center;
+  margin: 0;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  padding: 0.6rem 1rem;
+  transition: 0.3s;
+}
+
+.navText {
+  color: #e0e0e0;
+  font-size: 1rem; /* Slightly larger base text */
+  font-weight: 500;
+}
+
+.navLink:hover .navText {
+  color: #ccff00;
+}
+
+/* Buttons - Increased Text Size */
+.signupButton, .loginButton {
+  padding: 0.7rem 1.4rem;
+  border-radius: 6px;
+  font-size: 1rem; /* Increased as requested */
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.signupButton {
+  background: #ccff00;
+  color: #000000;
+  border: none;
+}
+
+.signupButton:hover {
+  background: #d4ff33;
+  transform: translateY(-2px);
+}
+
+.loginButton {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.loginButton:hover {
+  border-color: #ccff00;
+  color: #ccff00;
+}
+
+/* Mobile Toggle */
+.menuButton {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1002;
+}
+
+.menuBar {
+  width: 100%;
+  height: 2px;
+  background: #ffffff;
+  transition: 0.3s;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 999;
+}
+
+/* =========================================
+   Media Queries
+   ========================================= */
+
+/* 1024px */
+@media (max-width: 1024px) {
+  .container { padding: 0 1rem; }
+  .logoText, .logoTextAccent { font-size: 1.15rem; }
+}
+
+/* 768px (Mobile Breakpoint) */
+@media (max-width: 768px) {
+  .menuButton { display: flex; }
+  .nav { display: none; }
+
+  /* Open State: Header remains partially visible due to top offset */
+  .nav.navActive {
+    display: flex;
+    position: fixed;
+    top: 75px; /* Offset so header is still visible */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    background: #1a1a1a;
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid rgba(204, 255, 0, 0.3);
+    z-index: 1001;
+    animation: slideDown 0.3s ease forwards;
+  }
+
+  .navActive .navList {
+    flex-direction: column;
+    width: 100%;
+    gap: 1.2rem;
+  }
+
+  .navActive .navLink, .navActive .signupButton, .navActive .loginButton {
+    width: 100%;
+    justify-content: center;
+    font-size: 1.1rem; /* Bolder on mobile */
+  }
+
+  .menuButton.open .menuBar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+  .menuButton.open .menuBar:nth-child(2) { opacity: 0; }
+  .menuButton.open .menuBar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+}
+
+/* 425.6px */
+@media (max-width: 425.6px) {
+  .logoText, .logoTextAccent { font-size: 1rem; } /* Scale down to prevent overflow */
+  .companyName { gap: 0.2rem; }
+  .logoWrapper { height: 38px; }
+  .nav.navActive { width: 92%; top: 70px; }
+}
+
+/* 375.2px */
+@media (max-width: 375.2px) {
+  .logoText, .logoTextAccent { font-size: 0.9rem; } /* Precise fit for small screens */
+  .container { padding: 0 0.8rem; }
+  .logoWrapper { height: 35px; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}

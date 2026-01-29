@@ -1,0 +1,112 @@
+.tickerSection {
+  width: 100%;
+  background-color: #121212; /* Main Page Background */
+  padding: 4rem 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.trackContainer {
+  width: 100%;
+  background-color: #1a1a1a; /* Distinct Strip Background */
+  border-top: 1px solid rgba(204, 255, 0, 0.1); /* Subtle Neon Border */
+  border-bottom: 1px solid rgba(204, 255, 0, 0.1);
+  padding: 1.5rem 0;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  /* Start at -50% (showing the duplicate set on the left) */
+  transform: translateX(-50%);
+  animation: scrollLeftToRight 45s linear infinite;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.text {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #e0e0e0; /* Off-white for high readability */
+  padding: 0 2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* Neon Separator to match theme */
+.separator {
+  color: #ccff00; 
+  font-size: 1.5rem;
+  opacity: 0.8;
+  text-shadow: 0 0 10px rgba(204, 255, 0, 0.4);
+}
+
+/* Animation: Left to Right 
+  Moves from -50% (center of joined strips) to 0% (start of first strip)
+*/
+@keyframes scrollLeftToRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* Gradient Fade on Edges for smooth look */
+.trackContainer::before,
+.trackContainer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.trackContainer::before {
+  left: 0;
+  background: linear-gradient(to right, #1a1a1a, transparent);
+}
+
+.trackContainer::after {
+  right: 0;
+  background: linear-gradient(to left, #1a1a1a, transparent);
+}
+
+/* =========================================
+   Media Queries
+   ========================================= */
+
+@media (max-width: 1024px) {
+  .text { font-size: 2rem; padding: 0 1.5rem; }
+  .trackContainer { padding: 1.2rem 0; }
+}
+
+@media (max-width: 768px) {
+  .text { font-size: 1.5rem; padding: 0 1rem; }
+  .separator { font-size: 1rem; }
+  
+  /* Slightly faster on mobile so it doesn't look static */
+  .track { animation-duration: 35s; } 
+  
+  .trackContainer::before,
+  .trackContainer::after { width: 40px; }
+}
+
+@media (max-width: 425.6px) {
+    
+  .text { font-size: 1.2rem; }
+  .trackContainer { padding: 1rem 0; }
+}
